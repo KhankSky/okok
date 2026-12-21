@@ -2,19 +2,20 @@
 
 ## T01 — Nền tảng, 2026-12-21
 
-| Kiểm tra                  | Kết quả | Bằng chứng                                                                                    |
-| ------------------------- | ------- | --------------------------------------------------------------------------------------------- |
-| Cài lại từ lockfile       | PASS    | `npm ci`, Node 24.24.0, npm 11.21.3                                                           |
-| TypeScript                | PASS    | `npm run typecheck`, 0 lỗi                                                                    |
-| ESLint                    | PASS    | `npm run lint`, 0 lỗi/cảnh báo của ESLint                                                     |
-| Vitest                    | PASS    | 2 test: entry screen và điều hướng từ route không hợp lệ                                      |
-| Vite dev                  | PASS    | HTTP 200 cho HTML và module entry sau khi dev server khởi động                                |
-| Production build          | PASS    | `npm run build`, Vite 8.4.5 tạo HTML, CSS, JS                                                 |
-| Production preview        | PASS    | HTTP 200 cho HTML và hai asset entry; fixture phát triển không xuất hiện trong JS entry       |
-| Playwright discovery      | PASS    | `npx playwright test --list`, mỗi project Chromium và WebKit tìm thấy một test                |
-| Playwright Chromium chuẩn | BLOCKED | Wrapper hệ thống không có binary và official Playwright CDN trả 403 trong môi trường hiện tại |
-| Playwright WebKit         | NOT RUN | Phụ thuộc browser runner; kiểm đầy đủ ở T12                                                   |
-| npm audit production      | PASS    | `npm audit --omit=dev` báo 0 advisory tại lần chạy; không phải security audit đầy đủ          |
-| iPhone XS Max vật lý      | NOT RUN | Không có máy thử trong tác vụ này                                                             |
+| Kiểm tra                   | Kết quả | Bằng chứng                                                                                    |
+| -------------------------- | ------- | --------------------------------------------------------------------------------------------- |
+| Cài lại từ lockfile        | PASS    | `npm ci`, Node 24.24.0, npm 11.21.3                                                           |
+| TypeScript                 | PASS    | `npm run typecheck`, 0 lỗi                                                                    |
+| ESLint                     | PASS    | `npm run lint`, 0 lỗi/cảnh báo của ESLint                                                     |
+| Vitest                     | PASS    | 2 test: entry screen và điều hướng từ route không hợp lệ                                      |
+| Vite dev                   | PASS    | HTTP 200 cho HTML và module entry sau khi dev server khởi động                                |
+| Production build           | PASS    | `npm run build`, Vite 8.4.5 tạo HTML, CSS, JS                                                 |
+| Production preview         | PASS    | HTTP 200 cho HTML và hai asset entry; fixture phát triển không xuất hiện trong JS entry       |
+| Playwright discovery       | PASS    | `npx playwright test --list`, mỗi project Chromium và WebKit tìm thấy một test                |
+| Playwright Chromium chuẩn  | BLOCKED | Wrapper hệ thống không có binary và official Playwright CDN trả 403 trong môi trường hiện tại |
+| Playwright Chromium mobile | PASS    | 1/1 với headless Chromium 158.0.8127.0 tạm, qua preview build tại 414 × 896 CSS px            |
+| Playwright WebKit          | NOT RUN | Phụ thuộc browser runner; kiểm đầy đủ ở T12                                                   |
+| npm audit production       | PASS    | `npm audit --omit=dev` báo 0 advisory tại lần chạy; không phải security audit đầy đủ          |
+| iPhone XS Max vật lý       | NOT RUN | Không có máy thử trong tác vụ này                                                             |
 
 T01 không xác nhận chức năng ứng dụng ngoài điểm vào. Chưa kiểm xác minh UX, service worker, offline hoặc Safari máy thật của sản phẩm.

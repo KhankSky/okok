@@ -4,8 +4,8 @@
 - Completed tasks: 1/13 (T01, quality gate nền tảng).
 - In progress: chưa ghi nhận task khác.
 - Active agents: đã bàn giao nền tảng cho lead.
-- Tests passed: typecheck, lint, 2 unit test, dev smoke, production build, production preview HTTP.
-- Tests failed: runtime Playwright chưa chạy được với Chromium hệ thống; đang kiểm tra runner thay thế.
+- Tests passed: typecheck, lint, 2 unit test, dev smoke, production build, production preview HTTP, 1 Playwright Chromium mobile smoke.
+- Tests failed: không có lỗi test chưa xử lý trong các kiểm tra đã chạy; WebKit và iPhone thật chưa chạy.
 - Blockers: remote GitHub chưa được xác minh; thiết bị thật chưa kiểm.
 - Next action: giao T02–T04 và T11 theo phụ thuộc, tối đa hai agent đồng thời.
 - Last updated: 2026-12-21 UTC.
