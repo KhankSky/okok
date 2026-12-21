@@ -1,0 +1,52 @@
+.focusflow-pwa-notice {
+  position: fixed;
+  z-index: 11;
+  inset-inline: max(1rem, env(safe-area-inset-left, 0px)) max(1rem, env(safe-area-inset-right, 0px));
+  bottom: calc(var(--ff-navbar-height, 84px) + env(safe-area-inset-bottom, 0px) + 12px);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  width: auto;
+  max-width: 420px;
+  margin-inline: auto;
+  padding: 10px 8px 10px 14px;
+  border: 1px solid #34343e;
+  border-radius: 16px;
+  background: #202029;
+  color: #f5f5f7;
+  box-shadow: 0 8px 30px #0008;
+}
+
+.focusflow-pwa-notice-icon {
+  color: #ff8885;
+}
+
+.focusflow-pwa-notice strong {
+  font-size: 0.875rem;
+}
+
+.focusflow-pwa-notice p {
+  margin: 2px 0 0;
+  color: #c4c4cd;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+.focusflow-pwa-notice button {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border-radius: 12px;
+  color: #c4c4cd;
+}
+
+.focusflow-pwa-notice button:hover {
+  background: #31313c;
+}
+
+.focusflow-pwa-notice button:focus-visible {
+  outline: 2px solid #ff8885;
+  outline-offset: -2px;
+}
