@@ -30,7 +30,7 @@ it('navigates and identifies the current primary route', async () => {
   for (const name of ['Công việc', 'Tập trung', 'Thống kê', 'Cài đặt']) {
     const link = navigation.getByRole('link', { name })
     await user.click(link)
-    expect(screen.getByRole('heading', { level: 1, name })).toBeVisible()
+    expect(await screen.findByRole('heading', { level: 1, name })).toBeVisible()
     expect(link).toHaveAttribute('aria-current', 'page')
   }
 })

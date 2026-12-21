@@ -10,6 +10,7 @@ import {
 import { AppShell } from '../components/layout/AppShell'
 import { EmptyState, ToastProvider } from '../components/ui'
 import { FocusRuntimeProvider, FocusScreen, MiniTimer } from '../features/timer/ui'
+import { TaskManagementPage } from '../features/tasks'
 
 export function PageHeading({
   eyebrow,
@@ -103,17 +104,7 @@ export function App() {
         <Routes>
           <Route element={<AppShell />}>
             <Route index element={<Home />} />
-            <Route
-              path="tasks"
-              element={
-                <FeatureEntry
-                  eyebrow="KẾ HOẠCH"
-                  title="Công việc"
-                  description="Nơi xem những việc bạn muốn hoàn thành."
-                  icon={<CircleCheck size={24} />}
-                />
-              }
-            />
+            <Route path="tasks" element={<TaskManagementPage />} />
             <Route path="focus" element={<FocusScreen />} />
             <Route
               path="statistics"
