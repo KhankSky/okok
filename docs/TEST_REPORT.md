@@ -19,3 +19,7 @@
 | iPhone XS Max vật lý       | NOT RUN | Không có máy thử trong tác vụ này                                                             |
 
 T01 không xác nhận chức năng ứng dụng ngoài điểm vào. Chưa kiểm xác minh UX, service worker, offline hoặc Safari máy thật của sản phẩm.
+
+## Kiểm tra sau Phase 3
+
+TypeScript, lint và production build đạt. 66 unit/integration tests và 10 Chromium E2E đạt. Đã chạy tạo dự án/công việc và reload, phiên Pomodoro, sửa/xóa lịch sử, export/reset/import JSON, offline tại root/subpath và cập nhật service worker không reload giữa phiên. CSV đã kiểm tra UTF-8 và an toàn công thức ở unit test, chưa mở bằng Excel thật. WebKit và máy iPhone thật vẫn chưa xác minh.

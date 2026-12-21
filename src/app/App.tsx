@@ -1,16 +1,13 @@
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import { Link, Route, Routes } from 'react-router-dom'
-import {
-  ArrowRight,
-  ChartNoAxesColumnIncreasing,
-  CircleCheck,
-  Settings2,
-  Timer,
-} from 'lucide-react'
+import { ArrowRight, ChartNoAxesColumnIncreasing, CircleCheck, Timer } from 'lucide-react'
 import { AppShell } from '../components/layout/AppShell'
 import { EmptyState, ToastProvider } from '../components/ui'
 import { FocusRuntimeProvider, FocusScreen, MiniTimer } from '../features/timer/ui'
 import { TaskManagementPage } from '../features/tasks'
+import { SettingsPage } from '../features/settings'
+import { SessionHistoryPage } from '../features/sessions'
+import { useFocusUi } from '../features/timer/runtime'
 
 export function PageHeading({
   eyebrow,
@@ -98,14 +95,20 @@ function NotFound() {
 }
 
 export function App() {
+  const [focusGeneration, setFocusGeneration] = useState(0)
+  const afterReplacingData = () => {
+    useFocusUi.getState().selectTask('')
+    setFocusGeneration((current) => current + 1)
+  }
   return (
     <ToastProvider>
-      <FocusRuntimeProvider>
+      <FocusRuntimeProvider key={focusGeneration}>
         <Routes>
           <Route element={<AppShell />}>
             <Route index element={<Home />} />
             <Route path="tasks" element={<TaskManagementPage />} />
             <Route path="focus" element={<FocusScreen />} />
+            <Route path="history" element={<SessionHistoryPage />} />
             <Route
               path="statistics"
               element={
@@ -117,17 +120,7 @@ export function App() {
                 />
               }
             />
-            <Route
-              path="settings"
-              element={
-                <FeatureEntry
-                  eyebrow="TÙY CHỈNH"
-                  title="Cài đặt"
-                  description="Nơi quản lý tùy chọn của FocusFlow."
-                  icon={<Settings2 size={24} />}
-                />
-              }
-            />
+            <Route path="settings" element={<SettingsPage onDataReset={afterReplacingData} />} />
             <Route path="*" element={<NotFound />} />
           </Route>
         </Routes>

@@ -504,6 +504,9 @@ export function FocusScreen() {
           </Select>
         </section>
       )}
+      <Link className="ff-button ff-button--secondary" to="/history">
+        Lịch sử phiên <ChevronRight size={16} aria-hidden="true" />
+      </Link>
       <p className="ff-focus-footnote">
         Đồng hồ tự khớp lại khi bạn quay về app. Âm báo có thể không phát khi màn hình khóa.
       </p>

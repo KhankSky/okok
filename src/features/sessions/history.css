@@ -1,0 +1,144 @@
+.ff-history-filter {
+  padding: clamp(0.75rem, 4vw, 1rem);
+  border: 1px solid var(--ff-line);
+  border-radius: 1.25rem;
+  background: var(--color-panel);
+}
+
+.ff-history-filter > header {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.6rem;
+}
+
+.ff-history-filter h2,
+.ff-history-list section > h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.ff-history-filter-grid,
+.ff-history-duration-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+
+.ff-history-filter-grid .ff-field-frame,
+.ff-history-filter-grid input,
+.ff-history-filter-grid select {
+  min-width: 0;
+  width: 100%;
+}
+
+.ff-history-list,
+.ff-history-list section ul,
+.ff-history-editor {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.ff-history-list {
+  gap: 1.1rem;
+}
+
+.ff-history-summary,
+.ff-history-row p,
+.ff-history-row small,
+.ff-history-edit-policy {
+  color: var(--color-muted);
+  font-size: 0.825rem;
+}
+
+.ff-history-list section ul {
+  margin: 0.65rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ff-history-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 0;
+  padding: 0.65rem 0.45rem 0.65rem 0.8rem;
+  border: 1px solid var(--ff-line);
+  border-radius: 0.95rem;
+  background: var(--color-panel);
+}
+
+.ff-history-row-copy {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.ff-history-kind {
+  color: var(--color-accent);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.ff-history-row h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 730;
+}
+
+.ff-history-row p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.65rem;
+  margin: 0.2rem 0;
+}
+
+.ff-history-tags,
+.ff-history-row-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.45rem;
+}
+
+.ff-history-row-actions {
+  flex-wrap: nowrap;
+}
+
+.ff-history-tags {
+  color: var(--color-muted);
+  font-size: 0.75rem;
+}
+
+.ff-history-duration {
+  color: var(--color-ink);
+  font-weight: 680;
+}
+
+.ff-history-result--complete {
+  color: var(--color-positive);
+}
+
+.ff-history-duration-fields {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.ff-history-duration-fields legend {
+  margin-bottom: 0.35rem;
+  padding: 0;
+  font-size: 0.875rem;
+  font-weight: 680;
+}
+
+.ff-history-edit-policy {
+  margin-block: 0.15rem;
+  line-height: 1.45;
+}
