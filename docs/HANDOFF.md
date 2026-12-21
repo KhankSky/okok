@@ -5,3 +5,9 @@
 - T02/T03/T04/T11 đã có thể bắt đầu sau quality gate nền tảng T01. T02 và T03 có thể đi trước. T04 cần phối hợp thật với T03 tại transaction active/finalize. T11 cần lead cập nhật Vite config và test đa trình duyệt.
 - Lệnh chuẩn trong README. Nếu npm cache home không ghi được, dùng `npm --cache /tmp/focusflow-npm-cache ci`; không ghi secret/token vào tài liệu. Nếu dùng Chromium đã cài thì truyền đường dẫn qua env Playwright đã mô tả.
 - Không tạo repo từ đầu nếu thấy Git có commit hoặc file chưa commit; không chạy lại task đã hoàn thành. Không push nếu remote chưa xác minh. Không triển khai lẫn dữ liệu test, không tuyên bố đã xác minh iPhone thật.
+
+## Hai cổng nghiệm thu không được đánh đồng
+
+- Git: commit theo task; chỉ push lên remote đã xác minh, không force-push. Thiếu remote hoặc quyền không chặn build/test local.
+- Phát hành: chỉ dùng hosting HTTPS được phép, không đổi repo thành public để bật Pages. Khi chuyển hostname, export/import JSON nếu muốn giữ dữ liệu giữa các origin.
+- iPhone thật: sau cài từ Safari và mở online từ biểu tượng để hoàn tất cache, mở lại từ biểu tượng ở chế độ máy bay. Dùng một task thử và phiên 60 giây (tắt tự bắt đầu), khóa qua hết giờ, mở lại và tải lại hai lần. Nghiệm thu đúng một phiên hoàn thành, không countdown âm hoặc tự sinh chuỗi phiên. Thử âm thanh ở tiền cảnh riêng. Trạng thái: PENDING MANUAL VERIFICATION; không dùng Playwright thay cho thiết bị thật.
