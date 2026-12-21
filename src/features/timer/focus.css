@@ -1,0 +1,281 @@
+.ff-focus-title {
+  font-size: 2.35rem;
+  font-weight: 760;
+  letter-spacing: -0.06em;
+}
+.ff-focus-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  align-items: center;
+}
+.ff-focus-panel {
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+  border: 1px solid var(--ff-line);
+  border-radius: 1.35rem;
+  padding: clamp(0.72rem, 3.2vw, 1.2rem);
+  background: var(--color-panel);
+  --ff-timer-accent: var(--color-accent);
+}
+.ff-focus-panel--short_break,
+.ff-focus-panel--long_break {
+  --ff-timer-accent: #76dcca;
+}
+.ff-focus-modes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: 100%;
+  gap: 0.18rem;
+  padding: 0.2rem;
+  border-radius: 0.82rem;
+  background: var(--color-canvas);
+}
+.ff-focus-modes > button {
+  min-width: 0;
+  gap: 0;
+  padding-inline: 0.15rem;
+  line-height: 1.12;
+  font-size: clamp(0.75rem, 3.1vw, 0.87rem);
+  white-space: normal;
+}
+.ff-focus-modes > button[aria-pressed='true'] {
+  color: var(--ff-timer-accent);
+  opacity: 1;
+}
+.ff-focus-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 1.1rem;
+  font-size: 0.65rem;
+  line-height: 1.3;
+  letter-spacing: 0.1em;
+  color: var(--color-muted);
+  font-weight: 750;
+  text-align: center;
+}
+.ff-focus-status > span {
+  width: 0.35rem;
+  height: 0.35rem;
+  flex: none;
+  border-radius: 50%;
+  background: var(--ff-timer-accent);
+}
+.ff-focus-dial {
+  width: min(100%, clamp(10rem, 49vw, 13.35rem));
+  aspect-ratio: 1;
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.ff-focus-ring {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke-width: 4;
+}
+.ff-focus-ring-rail {
+  stroke: var(--ff-line);
+}
+.ff-focus-ring-value {
+  stroke: var(--ff-timer-accent);
+  stroke-linecap: round;
+  transition: stroke-dashoffset 300ms linear;
+}
+.ff-focus-dial-inner {
+  position: absolute;
+  inset: 0.8rem;
+  display: grid;
+  place-content: center;
+  gap: 0.28rem;
+  text-align: center;
+}
+.ff-focus-dial-kicker {
+  color: var(--color-muted);
+  letter-spacing: 0.1em;
+  font-weight: 690;
+  font-size: 0.59rem;
+}
+.ff-focus-time {
+  font-weight: 760;
+  letter-spacing: -0.065em;
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(2.15rem, 10vw, 3.1rem);
+  line-height: 1;
+}
+.ff-focus-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem 0.75rem;
+  color: var(--color-muted);
+  font-size: 0.78rem;
+  line-height: 1.35;
+}
+.ff-focus-meta > span,
+.ff-focus-current {
+  display: flex;
+  align-items: center;
+  gap: 0.32rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.ff-focus-meta svg {
+  flex: none;
+}
+.ff-focus-panel .ff-focus-primary {
+  width: 100%;
+  min-height: 3.1rem;
+  background: var(--ff-timer-accent);
+}
+.ff-focus-secondary {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+.ff-focus-secondary .ff-button {
+  font-size: 0.78rem;
+  padding-inline: 0.48rem;
+}
+.ff-focus-current {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.82rem;
+  line-height: 1.34;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  text-align: center;
+  min-width: 0;
+}
+.ff-focus-current strong {
+  color: var(--color-ink);
+}
+.ff-focus-summary,
+.ff-focus-task-progress,
+.ff-focus-device-note,
+.ff-focus-footnote {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.78rem;
+  line-height: 1.45;
+  text-align: center;
+}
+.ff-focus-device-note {
+  color: var(--color-warning);
+}
+.ff-focus-context {
+  min-width: 0;
+  padding: 0.82rem;
+  border: 1px solid var(--ff-line);
+  border-radius: 0.95rem;
+  background: var(--color-panel);
+}
+.ff-immersive {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  max-height: none;
+  height: 100dvh;
+  margin: 0;
+  overscroll-behavior: contain;
+  overflow: auto;
+  background: var(--color-canvas);
+  color: var(--color-ink);
+}
+.ff-immersive-frame {
+  min-width: 0;
+  width: min(100%, var(--ff-app-max));
+  margin-inline: auto;
+  padding-inline-start: max(var(--ff-gutter), env(safe-area-inset-left, 0px));
+  padding-inline-end: max(var(--ff-gutter), env(safe-area-inset-right, 0px));
+  padding-block: max(0.55rem, env(safe-area-inset-top, 0px))
+    max(1rem, env(safe-area-inset-bottom, 0px));
+}
+.ff-immersive-frame > header {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 3rem;
+  align-items: center;
+  margin-block-end: 1.2rem;
+}
+.ff-immersive-frame > header h2 {
+  font-weight: 720;
+}
+html:has(.ff-immersive[open]) {
+  overflow: hidden;
+}
+.ff-mini-timer {
+  position: fixed;
+  z-index: 11;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(calc(100% - 1.35rem), calc(var(--ff-app-max) - 1.35rem));
+  min-width: 0;
+  bottom: calc(var(--ff-navbar-height) + env(safe-area-inset-bottom, 0px) + 0.45rem);
+  display: flex;
+  align-items: center;
+  gap: 0.28rem;
+  padding: 0.24rem 0.32rem;
+  border: 1px solid var(--ff-line);
+  border-radius: 0.8rem;
+  background: var(--color-panel);
+}
+.ff-mini-link {
+  display: flex;
+  flex: 1;
+  min-height: 44px;
+  min-width: 0;
+  align-items: center;
+  gap: 0.42rem;
+  padding-inline: 0.35rem;
+  border-radius: 0.5rem;
+  color: var(--color-accent);
+}
+.ff-mini-link > span {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.22rem 0.55rem;
+  margin-inline-end: auto;
+  font-size: 0.8rem;
+  line-height: 1.25;
+  color: var(--color-ink);
+}
+.ff-mini-link > svg {
+  flex: none;
+}
+.ff-mini-link [role='timer'] {
+  font-variant-numeric: tabular-nums;
+}
+body:has(.ff-mini-timer) .ff-main {
+  padding-bottom: calc(var(--ff-navbar-height) + env(safe-area-inset-bottom, 0px) + 5.3rem);
+}
+body:has(.ff-mini-timer) .ff-toast-stack,
+body:has(.ff-mini-timer) .focusflow-pwa-notice {
+  bottom: calc(var(--ff-navbar-height) + env(safe-area-inset-bottom, 0px) + 4.25rem);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ff-focus-ring-value {
+    transition: none;
+  }
+}
+
+/* Flow notices cannot cover the stop/reset controls on short screens. */
+body:has(.ff-focus-panel) .focusflow-pwa-notice {
+  position: static;
+  width: min(calc(100% - 2rem), 26.25rem);
+  margin-bottom: calc(var(--ff-navbar-height) + env(safe-area-inset-bottom, 0px) + 0.8rem);
+}
+html:has(.ff-focus-panel) {
+  scroll-padding-block-end: calc(
+    var(--ff-navbar-height) + env(safe-area-inset-bottom, 0px) + 0.85rem
+  );
+}
