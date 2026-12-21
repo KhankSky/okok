@@ -1,13 +1,13 @@
 # Tiến độ
 
 - Current phase: Phase 5 — Release verification.
-- Completed tasks: 11/13 (T01–T11).
-- In progress: T12 (kiểm thử tích hợp và chuẩn bị phát hành).
-- Active agents: tối đa hai; phân tách kiểm thử trình duyệt và coverage.
-- Tests passed: typecheck, lint, build, 78 unit/integration; 3 Chromium E2E mới cho Dashboard, nửa đêm và biểu đồ.
-- Tests failed: không có lỗi chưa xử lý trong các kiểm tra đã chạy; WebKit và iPhone thật chưa chạy.
+- Completed tasks: 12/13 (T01–T12, local QA).
+- In progress: T13 (CI/CD, HTTPS và xác minh iPhone).
+- Active agents: không còn agent đang chạy.
+- Tests passed: typecheck, lint, build, 89 unit/integration, 18 Chromium E2E, build, lint và typecheck.
+- Tests failed: không có test lỗi trong bộ cuối đã chạy; WebKit và iPhone thật chưa xác minh.
 - Blockers: xác minh iPhone thật ở T13; GitHub Pages chưa bật.
-- Next action: chạy hồi quy toàn bộ, kiểm tra hiệu năng và cấu hình CI/CD GitHub Actions.
+- Next action: xác minh lượt GitHub Actions, bật Pages khi đủ quyền, sau đó thử iPhone.
 - Last updated: 2026-12-21 UTC.
 
 | Task | Trạng thái  | Kết quả thực tế                                                           |
@@ -23,5 +23,5 @@
 | T09  | DONE        | 9 kiểm thử thống kê và biểu đồ từ phiên thực trong Chromium               |
 | T10  | DONE        | 18 kiểm thử; Chromium export, reset, preview, restore JSON thành công     |
 | T11  | DONE        | Offline root/subpath và update không reload, dữ liệu giữ nguyên           |
-| T12  | IN_PROGRESS | Bộ kiểm thử phát hành, coverage và responsive                             |
-| T13  | TODO        | Chưa triển khai                                                           |
+| T12  | DONE        | Local QA: 18 Chromium E2E, bốn kích thước, 89 unit/integration            |
+| T13  | IN_PROGRESS | Workflow và hướng dẫn đã chuẩn bị; chờ CI, Pages và iPhone thật           |

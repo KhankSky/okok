@@ -1,11 +1,18 @@
 import { defineConfig, devices } from '@playwright/test'
 
 const chromiumPath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE
+// XS Max layout target; this is a touch/browser emulation, not the actual iPhone.
+const mobileProfile = {
+  ...devices['iPhone 11 Pro Max'],
+  viewport: { width: 414, height: 896 },
+  screen: { width: 414, height: 896 },
+  deviceScaleFactor: 1,
+}
 const projects = [
   {
     name: 'chromium-mobile',
     use: {
-      ...devices['iPhone XS Max'],
+      ...mobileProfile,
       defaultBrowserType: 'chromium' as const,
       ...(chromiumPath ? { launchOptions: { executablePath: chromiumPath } } : {}),
     },
@@ -13,7 +20,7 @@ const projects = [
   {
     name: 'webkit-mobile',
     use: {
-      ...devices['iPhone XS Max'],
+      ...mobileProfile,
       defaultBrowserType: 'webkit' as const,
     },
   },

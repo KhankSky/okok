@@ -37,6 +37,9 @@ export const projectIconComponents: Record<string, typeof Folder | undefined> = 
   projectIcons.map((option) => [option.value, option.icon]),
 )
 
+// Legacy backup labels may not belong to this version's icon set.
+Object.setPrototypeOf(projectIconComponents, null)
+
 export function colorForProject(color: string) {
   // Backups may come from older versions. Only apply well-formed color tokens to UI styles.
   return /^#[0-9a-f]{6}$/i.test(color) ? color : defaultProjectColor

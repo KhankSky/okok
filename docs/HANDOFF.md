@@ -11,3 +11,7 @@
 - Git: commit theo task; chỉ push lên remote đã xác minh, không force-push. Thiếu remote hoặc quyền không chặn build/test local.
 - Phát hành: chỉ dùng hosting HTTPS được phép, không đổi repo thành public để bật Pages. Khi chuyển hostname, export/import JSON nếu muốn giữ dữ liệu giữa các origin.
 - iPhone thật: sau cài từ Safari và mở online từ biểu tượng để hoàn tất cache, mở lại từ biểu tượng ở chế độ máy bay. Dùng một task thử và phiên 60 giây (tắt tự bắt đầu), khóa qua hết giờ, mở lại và tải lại hai lần. Nghiệm thu đúng một phiên hoàn thành, không countdown âm hoặc tự sinh chuỗi phiên. Thử âm thanh ở tiền cảnh riêng. Trạng thái: PENDING MANUAL VERIFICATION; không dùng Playwright thay cho thiết bị thật.
+
+## Mốc release
+
+Các luồng V1 đã tích hợp; dùng `npm run test:coverage` và E2E sau mọi thay đổi. Mã nguồn được chủ repo chọn đưa lên `KhankSky/okok:focusflow/v1`, không ghi lên `main`. T13 cần xác minh Actions, quyền Pages và bài test trên iPhone thật; xem `DEPLOYMENT.md` cho bước tiếp theo. Không nhầm artifact build hoặc nguồn Git là URL ứng dụng.
