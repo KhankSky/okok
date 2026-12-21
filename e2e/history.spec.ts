@@ -34,6 +34,8 @@ test('edits and deletes a durable timer session from mobile history', async ({ p
   await expect(page.getByText('1 phiên phù hợp')).toBeVisible()
   await remove.click()
   await deletion.getByRole('button', { name: 'Xóa phiên' }).click()
+  await expect(deletion).toHaveCount(0)
+  await expect(page.getByText('Chưa có phiên nào')).toBeVisible()
   await page.reload()
   await expect(page.getByText('Chưa có phiên nào')).toBeVisible()
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(414)
