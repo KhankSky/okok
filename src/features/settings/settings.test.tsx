@@ -113,3 +113,34 @@ describe('T10 persistence of settings', () => {
     expect(await repos.settings.get()).toBeUndefined()
   })
 })
+
+it('moves in five-minute steps, keeps direct input, and clamps the limits', async () => {
+  const { db, repos } = setup()
+  render(
+    <ToastProvider>
+      <SettingsPage db={db} />
+    </ToastProvider>,
+  )
+  const field = await screen.findByLabelText('Tập trung (phút)')
+  const increase = screen.getByRole('button', { name: 'Tăng 5 phút' })
+  const decrease = screen.getByRole('button', { name: 'Giảm 5 phút' })
+  expect(field).toHaveValue(25)
+  for (let i = 0; i < 4; i += 1) fireEvent.click(increase)
+  expect(field).toHaveValue(45)
+  fireEvent.click(decrease)
+  expect(field).toHaveValue(40)
+  fireEvent.change(field, { target: { value: '43' } })
+  fireEvent.click(increase)
+  expect(field).toHaveValue(48)
+  fireEvent.change(field, { target: { value: '238' } })
+  fireEvent.click(increase)
+  expect(field).toHaveValue(240)
+  expect(increase).toBeDisabled()
+  fireEvent.change(field, { target: { value: '4' } })
+  fireEvent.click(decrease)
+  expect(field).toHaveValue(1)
+  expect(decrease).toBeDisabled()
+  fireEvent.change(field, { target: { value: '45' } })
+  fireEvent.click(screen.getByRole('button', { name: 'Lưu cài đặt' }))
+  await waitFor(async () => expect((await repos.settings.get())?.focusDurationSeconds).toBe(2700))
+})

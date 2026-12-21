@@ -121,6 +121,15 @@ function PreferencesEditor({ db, settings }: { db: FocusFlowDatabase; settings: 
     setOverride({ ...draft, [key]: value })
   }
 
+  function adjustFocus(delta: -5 | 5) {
+    const typed = Number(draft.focus)
+    const current =
+      draft.focus.trim() && Number.isFinite(typed)
+        ? Math.round(typed)
+        : Math.round(settings.focusDurationSeconds / 60)
+    change('focus', String(Math.max(1, Math.min(240, current + delta))))
+  }
+
   function save(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     if (saving || resetting) return
@@ -156,7 +165,6 @@ function PreferencesEditor({ db, settings }: { db: FocusFlowDatabase; settings: 
   }
 
   const durationFields = [
-    { key: 'focus', label: 'Tập trung (phút)' },
     { key: 'short', label: 'Nghỉ ngắn (phút)' },
     { key: 'long', label: 'Nghỉ dài (phút)' },
     { key: 'interval', label: 'Chu kỳ nghỉ dài (Pomodoro)' },
@@ -174,6 +182,43 @@ function PreferencesEditor({ db, settings }: { db: FocusFlowDatabase; settings: 
         </header>
         <p className="ff-settings-copy">Thay đổi thời lượng chỉ áp dụng từ phiên tiếp theo.</p>
         <div className="ff-settings-grid">
+          <div className="ff-settings-focus-duration">
+            <Input
+              label="Tập trung (phút)"
+              type="number"
+              inputMode="numeric"
+              min={1}
+              max={240}
+              step={1}
+              value={draft.focus}
+              onChange={(event) => change('focus', event.target.value)}
+              error={errors.focus}
+            />
+            <div
+              className="ff-settings-duration-actions"
+              role="group"
+              aria-label="Chỉnh nhanh thời lượng tập trung"
+            >
+              <Button
+                type="button"
+                variant="secondary"
+                aria-label="Giảm 5 phút"
+                disabled={Boolean(draft.focus.trim()) && Number(draft.focus) <= 1}
+                onClick={() => adjustFocus(-5)}
+              >
+                −5 phút
+              </Button>
+              <Button
+                type="button"
+                variant="secondary"
+                aria-label="Tăng 5 phút"
+                disabled={Boolean(draft.focus.trim()) && Number(draft.focus) >= 240}
+                onClick={() => adjustFocus(5)}
+              >
+                +5 phút
+              </Button>
+            </div>
+          </div>
           {durationFields.map(({ key, label }) => (
             <Input
               key={key}
