@@ -1,0 +1,310 @@
+.ff-dashboard {
+  gap: clamp(0.75rem, 2.4svh, 1.25rem);
+}
+.ff-dash-heading h1 {
+  font-size: clamp(2rem, 8.3vw, 3.2rem);
+}
+.ff-dash-heading .ff-page-description {
+  text-transform: capitalize;
+}
+.ff-dash-hero {
+  min-width: 0;
+  display: grid;
+  gap: 0.78rem;
+  padding: clamp(0.82rem, 4.3vw, 1.15rem);
+  border: 1px solid #463039;
+  border-radius: 1.22rem;
+  background: #19151b;
+}
+.ff-dash-hero header {
+  display: flex;
+  align-items: center;
+  gap: 0.52rem;
+}
+.ff-dash-hero header h2,
+.ff-dash-section-header h2 {
+  margin: 0;
+  font-size: 1.11rem;
+  font-weight: 745;
+  letter-spacing: -0.038em;
+}
+.ff-dash-hero-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.7rem;
+  color: var(--color-accent);
+  background: var(--ff-accent-wash);
+}
+.ff-dash-live-label {
+  margin-inline-start: auto;
+  border: 1px solid #463039;
+  border-radius: 0.42rem;
+  padding: 0.3rem 0.38rem;
+  color: #cf9799;
+  font-size: 0.57rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+}
+.ff-dash-hero-total {
+  display: grid;
+  gap: 0.04rem;
+}
+.ff-dash-hero-total strong {
+  color: var(--color-ink);
+  font-size: clamp(1.88rem, 8.5vw, 2.7rem);
+  font-weight: 780;
+  letter-spacing: -0.055em;
+  line-height: 1.13;
+  font-variant-numeric: tabular-nums;
+}
+.ff-dash-hero-total > span,
+.ff-dash-active {
+  color: var(--color-muted);
+  font-size: 0.77rem;
+}
+.ff-dash-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem;
+  margin: 0;
+}
+.ff-dash-metrics > div {
+  min-width: 0;
+  display: grid;
+  gap: 0.2rem;
+  min-height: 3.65rem;
+  padding: 0.43rem 0.5rem;
+  border: 1px solid #3a2a34;
+  border-radius: 0.65rem;
+  background: #201923;
+}
+.ff-dash-metrics dt {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--color-muted);
+  font-size: 0.71rem;
+  line-height: 1.15;
+}
+.ff-dash-metrics dt svg {
+  flex: none;
+  color: var(--color-accent);
+}
+.ff-dash-metrics dd {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 760;
+  font-variant-numeric: tabular-nums;
+}
+.ff-dash-goal p {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.3rem;
+  margin: 0 0 0.4rem;
+  font-size: 0.78rem;
+  color: var(--color-muted);
+}
+.ff-dash-goal strong {
+  color: var(--color-ink);
+  font-variant-numeric: tabular-nums;
+}
+.ff-dash-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1.26fr) minmax(0, 1fr);
+  min-width: 0;
+  gap: 0.52rem;
+}
+.ff-dash-actions .ff-button {
+  min-width: 0;
+  min-height: 2.95rem;
+  padding-inline: 0.33rem;
+  font-size: clamp(0.76rem, 3.4vw, 0.87rem);
+}
+.ff-dash-actions .ff-dash-primary {
+  font-weight: 770;
+}
+.ff-dash-active {
+  margin: -0.2rem 0 0;
+  overflow-wrap: anywhere;
+}
+.ff-dash-section {
+  display: grid;
+  min-width: 0;
+  gap: 0.55rem;
+}
+.ff-dash-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.36rem;
+  min-width: 0;
+}
+.ff-dash-section-header a {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.12rem;
+  padding-inline: 0.11rem;
+  min-height: 44px;
+  color: var(--color-muted);
+  font-size: 0.71rem;
+}
+.ff-dash-section-header a:focus-visible,
+.ff-dash-section-header a:hover {
+  color: var(--color-accent);
+}
+.ff-dash-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  min-width: 0;
+}
+.ff-dash-tabs .ff-button {
+  min-height: 44px;
+  padding-inline: 0.46rem;
+  min-width: 0;
+  gap: 0.28rem;
+  font-size: 0.71rem;
+  line-height: 1.15;
+  border-radius: 0.62rem;
+}
+.ff-dash-tabs .ff-button[aria-pressed='true'] {
+  background: var(--ff-accent-wash);
+  border-color: #66363c;
+  color: #ffa7a3;
+}
+.ff-dash-tabs .ff-button > span {
+  font-size: 0.69rem;
+  opacity: 0.76;
+  font-variant-numeric: tabular-nums;
+}
+.ff-dash-list-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.12rem;
+  gap: 0.3rem;
+}
+.ff-dash-list-heading h3 {
+  font-size: 0.83rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.ff-dash-list-heading span {
+  color: var(--color-muted);
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+}
+.ff-dash-task-list,
+.ff-dash-project-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.4rem;
+}
+.ff-dash-task,
+.ff-dash-project {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  padding: 0.28rem;
+  gap: 0.32rem;
+  min-height: 3.25rem;
+  border: 1px solid var(--ff-line);
+  border-radius: 0.72rem;
+  background: var(--color-panel);
+}
+.ff-dash-task-copy,
+.ff-dash-project-copy {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 0.18rem;
+  overflow-wrap: anywhere;
+}
+.ff-dash-task-copy strong,
+.ff-dash-project-copy strong {
+  color: var(--color-ink);
+  font-size: 0.86rem;
+  font-weight: 680;
+}
+.ff-dash-task-copy small,
+.ff-dash-project-copy small {
+  color: var(--color-muted);
+  font-size: 0.71rem;
+}
+.ff-dash-task-copy strong[data-complete='true'] {
+  color: var(--color-muted);
+  text-decoration: line-through;
+}
+.ff-dash-task-mark {
+  width: 1.32rem;
+  height: 1.32rem;
+  display: grid;
+  place-items: center;
+  border-radius: 0.4rem;
+  border: 1px solid #656573;
+  color: var(--ff-accent-text);
+}
+.ff-dash-task-mark--done {
+  color: #14251b;
+  background: var(--color-positive);
+  border-color: var(--color-positive);
+}
+.ff-dash-task-focus {
+  color: var(--color-accent);
+}
+.ff-dash-project {
+  padding: 0.46rem;
+  gap: 0.53rem;
+  color: var(--color-muted);
+}
+.ff-dash-project > svg {
+  flex: none;
+}
+.ff-dash-project-icon {
+  width: 2.28rem;
+  height: 2.28rem;
+  display: grid;
+  place-items: center;
+  flex: none;
+  border: 1px solid var(--ff-line);
+  border-radius: 0.65rem;
+  background: var(--color-elevated);
+}
+.ff-dash-project-archive summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 0.46rem;
+  color: var(--color-muted);
+  font-size: 0.8rem;
+  font-weight: 650;
+  cursor: pointer;
+  border-radius: 0.5rem;
+}
+.ff-dash-project-archive summary svg:last-child {
+  margin-inline-start: auto;
+}
+.ff-dash-project-archive summary::-webkit-details-marker {
+  display: none;
+}
+.ff-dash-form {
+  display: grid;
+  gap: 0.74rem;
+}
+.ff-dash-form > .ff-button {
+  justify-self: stretch;
+  margin-top: 0.15rem;
+}
+
+html:has(.ff-dashboard) {
+  scroll-padding-block-end: calc(
+    var(--ff-navbar-height) + env(safe-area-inset-bottom, 0px) + 0.85rem
+  );
+}

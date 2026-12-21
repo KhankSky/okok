@@ -1,12 +1,13 @@
 import { useState, type ReactNode } from 'react'
 import { Link, Route, Routes } from 'react-router-dom'
-import { ArrowRight, ChartNoAxesColumnIncreasing, CircleCheck, Timer } from 'lucide-react'
+import { ChartNoAxesColumnIncreasing } from 'lucide-react'
 import { AppShell } from '../components/layout/AppShell'
 import { EmptyState, ToastProvider } from '../components/ui'
 import { FocusRuntimeProvider, FocusScreen, MiniTimer } from '../features/timer/ui'
 import { TaskManagementPage } from '../features/tasks'
 import { SettingsPage } from '../features/settings'
 import { SessionHistoryPage } from '../features/sessions'
+import { DashboardPage } from '../features/dashboard'
 import { useFocusUi } from '../features/timer/runtime'
 
 export function PageHeading({
@@ -24,43 +25,6 @@ export function PageHeading({
       <h1>{title}</h1>
       {description && <p className="ff-page-description">{description}</p>}
     </header>
-  )
-}
-
-function Home() {
-  return (
-    <div className="ff-page-stack">
-      <PageHeading
-        eyebrow="NHỊP LÀM VIỆC CỦA BẠN"
-        title="FocusFlow"
-        description="Chọn một việc. Dành một phiên thật sự tập trung."
-      />
-      <section className="ff-home-feature" aria-labelledby="ff-home-focus-heading">
-        <div className="ff-home-feature-top">
-          <span className="ff-home-feature-icon">
-            <Timer size={22} aria-hidden="true" />
-          </span>
-          <span className="ff-home-chip">POMODORO</span>
-        </div>
-        <h2 id="ff-home-focus-heading">Không gian tập trung</h2>
-        <p>Dành trọn sự chú ý cho việc trước mắt.</p>
-        <Link className="ff-button ff-button--primary" to="/focus">
-          Đến màn hình tập trung <ArrowRight size={16} aria-hidden="true" />
-        </Link>
-      </section>
-      <section className="ff-home-links" aria-label="Truy cập nhanh">
-        <Link to="/tasks">
-          <CircleCheck size={20} aria-hidden="true" />
-          <span>Công việc</span>
-          <ArrowRight size={16} aria-hidden="true" />
-        </Link>
-        <Link to="/statistics">
-          <ChartNoAxesColumnIncreasing size={20} aria-hidden="true" />
-          <span>Thống kê</span>
-          <ArrowRight size={16} aria-hidden="true" />
-        </Link>
-      </section>
-    </div>
   )
 }
 
@@ -105,7 +69,7 @@ export function App() {
       <FocusRuntimeProvider key={focusGeneration}>
         <Routes>
           <Route element={<AppShell />}>
-            <Route index element={<Home />} />
+            <Route index element={<DashboardPage />} />
             <Route path="tasks" element={<TaskManagementPage />} />
             <Route path="focus" element={<FocusScreen />} />
             <Route path="history" element={<SessionHistoryPage />} />
