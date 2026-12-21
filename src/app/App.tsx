@@ -1,14 +1,18 @@
-import { useState, type ReactNode } from 'react'
+import { lazy, Suspense, useState } from 'react'
 import { Link, Route, Routes } from 'react-router-dom'
-import { ChartNoAxesColumnIncreasing } from 'lucide-react'
 import { AppShell } from '../components/layout/AppShell'
-import { EmptyState, ToastProvider } from '../components/ui'
+import { Skeleton, ToastProvider } from '../components/ui'
 import { FocusRuntimeProvider, FocusScreen, MiniTimer } from '../features/timer/ui'
 import { TaskManagementPage } from '../features/tasks'
 import { SettingsPage } from '../features/settings'
 import { SessionHistoryPage } from '../features/sessions'
 import { DashboardPage } from '../features/dashboard'
 import { useFocusUi } from '../features/timer/runtime'
+
+const StatisticsPage = lazy(async () => {
+  const { StatisticsPage } = await import('../features/statistics')
+  return { default: StatisticsPage }
+})
 
 export function PageHeading({
   eyebrow,
@@ -25,25 +29,6 @@ export function PageHeading({
       <h1>{title}</h1>
       {description && <p className="ff-page-description">{description}</p>}
     </header>
-  )
-}
-
-function FeatureEntry({
-  eyebrow,
-  title,
-  description,
-  icon,
-}: {
-  eyebrow: string
-  title: string
-  description: string
-  icon: ReactNode
-}) {
-  return (
-    <div className="ff-page-stack">
-      <PageHeading eyebrow={eyebrow} title={title} />
-      <EmptyState title="Chưa có mục để hiển thị" description={description} icon={icon} />
-    </div>
   )
 }
 
@@ -76,12 +61,9 @@ export function App() {
             <Route
               path="statistics"
               element={
-                <FeatureEntry
-                  eyebrow="TIẾN ĐỘ"
-                  title="Thống kê"
-                  description="Số liệu sẽ phản ánh các phiên bạn thực hiện."
-                  icon={<ChartNoAxesColumnIncreasing size={24} />}
-                />
+                <Suspense fallback={<Skeleton label="Đang tải thống kê" />}>
+                  <StatisticsPage />
+                </Suspense>
               }
             />
             <Route path="settings" element={<SettingsPage onDataReset={afterReplacingData} />} />
