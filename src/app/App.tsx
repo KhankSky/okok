@@ -6,6 +6,7 @@ import { EmptyState, ToastProvider } from '../components/ui'
 import { FocusRuntimeProvider, FocusScreen, MiniTimer } from '../features/timer/ui'
 import { TaskManagementPage } from '../features/tasks'
 import { SettingsPage } from '../features/settings'
+import { SessionHistoryPage } from '../features/sessions'
 import { useFocusUi } from '../features/timer/runtime'
 
 export function PageHeading({
@@ -107,6 +108,7 @@ export function App() {
             <Route index element={<Home />} />
             <Route path="tasks" element={<TaskManagementPage />} />
             <Route path="focus" element={<FocusScreen />} />
+            <Route path="history" element={<SessionHistoryPage />} />
             <Route
               path="statistics"
               element={
