@@ -7,7 +7,8 @@
 1. Mở **Công việc** để tạo dự án, thêm việc, đặt lịch hoặc chọn ưu tiên. Bấm biểu tượng chạy ở một việc để bắt đầu phiên gắn với việc đó.
 2. Vào **Tập trung** để chạy nhanh, dừng/tạm dừng hoặc chọn phiên nghỉ. **Lịch sử phiên** có bộ lọc, chỉnh sửa và xóa có xác nhận. Đồng hồ khớp lại khi quay về ứng dụng; iOS có thể không phát âm khi màn hình bị khóa hoặc app bị tạm ngưng.
 3. **Trang chủ** dùng cho danh sách hôm nay, thêm nhanh và xem mục tiêu. **Thống kê** hiển thị dữ liệu đã ghi theo ngày/tuần/tháng/năm hoặc khoảng tùy chọn.
-4. Vào **Cài đặt → Sao lưu & dữ liệu** để xuất JSON trước khi đổi địa chỉ app, xóa dữ liệu trình duyệt hoặc đổi máy. Dừng/kết thúc phiên hiện tại trước khi sao lưu JSON hay khôi phục. Có thể xuất CSV chỉ lịch sử tập trung để đọc bảng tính.
+4. Ở **Cài đặt → Bộ đếm Pomodoro**, dùng **−5 / +5 phút** hoặc nhập số riêng (ví dụ 40, 45 hoặc 43), sau đó lưu. Phiên đang chạy hoặc đang tạm dừng giữ nguyên thời lượng cũ.
+5. Vào **Cài đặt → Sao lưu & dữ liệu** để xuất JSON trước khi đổi địa chỉ app, xóa dữ liệu trình duyệt hoặc đổi máy. Dừng/kết thúc phiên hiện tại trước khi sao lưu JSON hay khôi phục. Có thể xuất CSV chỉ lịch sử tập trung để đọc bảng tính.
 
 Xem [cài và cập nhật trên iPhone](docs/DEPLOYMENT.md#cài-vào-iphone-xs-max). Khi cập nhật, hoàn tất phiên đang chạy rồi đóng và mở lại FocusFlow nếu có thông báo phiên bản mới.
 

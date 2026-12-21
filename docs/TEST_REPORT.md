@@ -39,3 +39,7 @@ TypeScript, lint và production build đạt. 66 unit/integration tests và 10 C
 | iPhone XS Max thật                         | PENDING MANUAL VERIFICATION                                                                                                                        |
 
 Không có P0/P1 quan sát được trong các luồng Chromium đã chạy. Mục tiêu 90% dòng đạt cho phạm vi đo; coverage nhánh chưa đạt 90%.
+
+### Cải tiến tuỳ chỉnh thời lượng
+
+Đã kiểm tra nút ±5 phút, nhập phút lẻ, giới hạn 1–240, lưu 45 phút qua reload và không sửa thời gian còn lại của phiên đang tạm dừng. Test thành phần và một E2E Chromium bổ sung đã đạt.
