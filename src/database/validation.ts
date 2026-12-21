@@ -42,6 +42,12 @@ function positiveInt(value: unknown): value is number {
   return nonnegativeInt(value) && value > 0
 }
 
+const MAX_SEGMENT_WORK_SECONDS = 86_400
+
+function validTimerSeconds(value: unknown): value is number {
+  return positiveInt(value) && value <= MAX_SEGMENT_WORK_SECONDS
+}
+
 function finiteNonnegative(value: unknown): value is number {
   return typeof value === 'number' && Number.isFinite(value) && value >= 0
 }
@@ -135,22 +141,24 @@ export function validateSession(session: Session): void {
   requireValid(sessionStatuses.includes(session.status), 'status')
   requireValid(epoch(session.startedAt), 'startedAt')
   requireValid(epoch(session.endedAt) && session.endedAt >= session.startedAt, 'endedAt')
-  requireValid(positiveInt(session.plannedDurationSeconds), 'plannedDurationSeconds')
+  requireValid(validTimerSeconds(session.plannedDurationSeconds), 'plannedDurationSeconds')
   requireValid(finiteNonnegative(session.actualDurationSeconds), 'actualDurationSeconds')
   requireValid(finiteNonnegative(session.pausedDurationSeconds), 'pausedDurationSeconds')
   const totalMs = assertWorkingSegments(session.workingSegments, session.startedAt, session.endedAt)
   // Some UIs store whole seconds while the intervals preserve sub-second precision.
   requireValid(
-    Math.abs(totalMs / 1_000 - session.actualDurationSeconds) < 1,
+    totalMs <= MAX_SEGMENT_WORK_SECONDS * 1_000 &&
+      session.actualDurationSeconds <= MAX_SEGMENT_WORK_SECONDS &&
+      Math.abs(totalMs / 1_000 - session.actualDurationSeconds) < 1,
     'actualDurationSeconds',
   )
   assertTimestampPair(session)
 }
 
 export function validateTimerConfiguration(config: TimerConfiguration): void {
-  requireValid(positiveInt(config.focusDurationSeconds), 'focusDurationSeconds')
-  requireValid(positiveInt(config.shortBreakDurationSeconds), 'shortBreakDurationSeconds')
-  requireValid(positiveInt(config.longBreakDurationSeconds), 'longBreakDurationSeconds')
+  requireValid(validTimerSeconds(config.focusDurationSeconds), 'focusDurationSeconds')
+  requireValid(validTimerSeconds(config.shortBreakDurationSeconds), 'shortBreakDurationSeconds')
+  requireValid(validTimerSeconds(config.longBreakDurationSeconds), 'longBreakDurationSeconds')
   requireValid(positiveInt(config.longBreakInterval), 'longBreakInterval')
   requireValid(typeof config.autoStartFocus === 'boolean', 'autoStartFocus')
   requireValid(typeof config.autoStartBreak === 'boolean', 'autoStartBreak')

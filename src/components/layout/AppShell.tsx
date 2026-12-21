@@ -7,6 +7,7 @@ import {
   Settings2,
   Timer,
 } from 'lucide-react'
+import { PwaNotice } from '../../pwa/PwaNotice'
 
 export const navigation = [
   { path: '/', label: 'Trang chủ', icon: House },
@@ -43,6 +44,7 @@ export function AppShell() {
           Không gian cá nhân
         </span>
       </header>
+      <PwaNotice />
       <main className="ff-main" id="ff-main" tabIndex={-1}>
         <Outlet />
       </main>

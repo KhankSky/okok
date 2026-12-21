@@ -1,15 +1,10 @@
 .focusflow-pwa-notice {
-  position: fixed;
-  z-index: 11;
-  inset-inline: max(1rem, env(safe-area-inset-left, 0px)) max(1rem, env(safe-area-inset-right, 0px));
-  bottom: calc(var(--ff-navbar-height, 84px) + env(safe-area-inset-bottom, 0px) + 12px);
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: 12px;
   width: auto;
-  max-width: 420px;
-  margin-inline: auto;
+  margin-block: 0.2rem 0.45rem;
   padding: 10px 8px 10px 14px;
   border: 1px solid #34343e;
   border-radius: 16px;
