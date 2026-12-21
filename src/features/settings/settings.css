@@ -1,0 +1,99 @@
+.ff-settings {
+  min-width: 0;
+}
+.ff-settings .ff-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.ff-settings-form,
+.ff-settings-card,
+.ff-settings-preview {
+  display: grid;
+  min-width: 0;
+  gap: 0.85rem;
+}
+.ff-settings-card {
+  padding: clamp(0.85rem, 4vw, 1.15rem);
+  border: 1px solid var(--ff-line);
+  border-radius: 1rem;
+  background: var(--color-panel);
+  overflow-wrap: anywhere;
+}
+.ff-settings-section-title,
+.ff-settings-backup-date,
+.ff-settings-note {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 0.55rem;
+}
+.ff-settings-section-title h2 {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+.ff-settings-icon {
+  display: grid;
+  width: 2.15rem;
+  height: 2.15rem;
+  place-items: center;
+  border-radius: 0.7rem;
+  color: var(--color-accent);
+  background: var(--ff-accent-wash);
+  flex-shrink: 0;
+}
+.ff-settings-copy,
+.ff-settings-backup-date,
+.ff-settings-preview p {
+  color: var(--color-muted);
+  line-height: 1.45;
+  font-size: 0.88rem;
+}
+.ff-settings-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.72rem;
+}
+.ff-settings .ff-field {
+  min-width: 0;
+}
+.ff-settings input[type='file'] {
+  font-size: 0.82rem;
+}
+.ff-settings input[type='file']::file-selector-button {
+  margin-right: 0.45rem;
+  padding-inline: 0.45rem;
+  color: var(--color-ink);
+}
+.ff-settings-volume {
+  accent-color: var(--color-accent);
+}
+.ff-settings-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.58rem;
+}
+.ff-settings-note,
+.ff-settings-preview {
+  padding: 0.7rem 0.78rem;
+  border-radius: 0.75rem;
+  background: var(--color-elevated);
+  font-size: 0.83rem;
+  line-height: 1.45;
+}
+.ff-settings-note > svg,
+.ff-settings-backup-date > svg {
+  flex-shrink: 0;
+}
+.ff-settings-preview h3 {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 710;
+}
+.ff-settings-danger {
+  padding-block-start: 0.75rem;
+  border-top: 1px solid var(--ff-line);
+}
