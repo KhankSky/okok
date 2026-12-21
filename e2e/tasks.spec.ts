@@ -14,6 +14,8 @@ test('creates a project and a Vietnamese task, reloads, then starts a real Focus
   const task = page.getByRole('dialog', { name: 'Tạo công việc' })
   await task.getByLabel('Tên công việc').fill('Ôn bài tập')
   await task.getByRole('button', { name: 'Tạo công việc' }).click()
+  await expect(task).toHaveCount(0)
+  await expect(page.getByRole('button', { name: 'Tập trung: Ôn bài tập' })).toBeVisible()
   await page.reload()
   await expect(page.getByRole('heading', { level: 1, name: 'Học tiếng Việt' })).toBeVisible()
   await page.getByRole('button', { name: 'Tập trung: Ôn bài tập' }).click()
