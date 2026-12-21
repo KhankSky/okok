@@ -9,6 +9,8 @@ import {
 } from 'lucide-react'
 import { AppShell } from '../components/layout/AppShell'
 import { EmptyState, ToastProvider } from '../components/ui'
+import { FocusRuntimeProvider, FocusScreen, MiniTimer } from '../features/timer/ui'
+import { TaskManagementPage } from '../features/tasks'
 
 export function PageHeading({
   eyebrow,
@@ -98,56 +100,39 @@ function NotFound() {
 export function App() {
   return (
     <ToastProvider>
-      <Routes>
-        <Route element={<AppShell />}>
-          <Route index element={<Home />} />
-          <Route
-            path="tasks"
-            element={
-              <FeatureEntry
-                eyebrow="KẾ HOẠCH"
-                title="Công việc"
-                description="Nơi xem những việc bạn muốn hoàn thành."
-                icon={<CircleCheck size={24} />}
-              />
-            }
-          />
-          <Route
-            path="focus"
-            element={
-              <FeatureEntry
-                eyebrow="POMODORO"
-                title="Tập trung"
-                description="Nơi dành riêng cho những phiên tập trung."
-                icon={<Timer size={24} />}
-              />
-            }
-          />
-          <Route
-            path="statistics"
-            element={
-              <FeatureEntry
-                eyebrow="TIẾN ĐỘ"
-                title="Thống kê"
-                description="Số liệu sẽ phản ánh các phiên bạn thực hiện."
-                icon={<ChartNoAxesColumnIncreasing size={24} />}
-              />
-            }
-          />
-          <Route
-            path="settings"
-            element={
-              <FeatureEntry
-                eyebrow="TÙY CHỈNH"
-                title="Cài đặt"
-                description="Nơi quản lý tùy chọn của FocusFlow."
-                icon={<Settings2 size={24} />}
-              />
-            }
-          />
-          <Route path="*" element={<NotFound />} />
-        </Route>
-      </Routes>
+      <FocusRuntimeProvider>
+        <Routes>
+          <Route element={<AppShell />}>
+            <Route index element={<Home />} />
+            <Route path="tasks" element={<TaskManagementPage />} />
+            <Route path="focus" element={<FocusScreen />} />
+            <Route
+              path="statistics"
+              element={
+                <FeatureEntry
+                  eyebrow="TIẾN ĐỘ"
+                  title="Thống kê"
+                  description="Số liệu sẽ phản ánh các phiên bạn thực hiện."
+                  icon={<ChartNoAxesColumnIncreasing size={24} />}
+                />
+              }
+            />
+            <Route
+              path="settings"
+              element={
+                <FeatureEntry
+                  eyebrow="TÙY CHỈNH"
+                  title="Cài đặt"
+                  description="Nơi quản lý tùy chọn của FocusFlow."
+                  icon={<Settings2 size={24} />}
+                />
+              }
+            />
+            <Route path="*" element={<NotFound />} />
+          </Route>
+        </Routes>
+        <MiniTimer />
+      </FocusRuntimeProvider>
     </ToastProvider>
   )
 }
